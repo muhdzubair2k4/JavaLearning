@@ -2,7 +2,7 @@
 
 A structured Java learning workspace covering the language from first principles through object-oriented design, the collections framework, streams, file handling, multithreading and core data structures and algorithms. It ends with a small console **Bank Application** that brings several of these topics together.
 
-All 75 Java source files compile with **JDK 25** (tested 20 December 2026) and use only the standard library.
+All 74 Java source files compile with **JDK 25** (tested 20 December 2026) and use only the standard library.
 
 ## What is inside
 
