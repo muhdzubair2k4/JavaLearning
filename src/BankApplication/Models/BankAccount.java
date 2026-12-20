@@ -1,36 +1,44 @@
 package BankApplication.Models;
 
-import BankApplication.Exeptions.InsufficientBalanceException;
+import BankApplication.Exceptions.InsufficientBalanceException;
 
 public class BankAccount {
 
-
-
     private double balance;
 
-    public double getBalance() {return balance;}
+    public BankAccount() {
+        this(0.0);
+    }
 
-    public BankAccount(double balance) {this.balance = 0.0;}
+    public BankAccount(double openingBalance) {
+        if (openingBalance < 0) {
+            throw new IllegalArgumentException("Opening balance cannot be negative.");
+        }
 
+        this.balance = openingBalance;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
 
     public void deposit(double amount) {
-        if (amount > 0) {
-            balance += amount;
-            System.out.println("Amount has been Deposited to Your Account");
-        } else {
-            System.out.println("Invalid Amount Entered");
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Deposit amount must be greater than zero.");
         }
+
+        balance += amount;
     }
 
-    public void withdraw (double amount) throws InsufficientBalanceException {
+    public void withdraw(double amount) throws InsufficientBalanceException {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Withdrawal amount must be greater than zero.");
+        }
+
         if (amount > balance) {
-            throw new InsufficientBalanceException("Your Account has not Sufficient Balance");
-        } else {
-            balance -= amount;
-            System.out.println("Amount has been withdraw from Your Account");
+            throw new InsufficientBalanceException("Insufficient balance for this withdrawal.");
         }
+
+        balance -= amount;
     }
-
-
-
 }

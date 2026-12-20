@@ -1,4 +1,4 @@
-package JavaLearning.Inheritence;
+package JavaLearning.Inheritance;
 
 public class Vehicle {
     public Vehicle() {

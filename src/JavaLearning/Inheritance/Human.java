@@ -1,4 +1,4 @@
-package JavaLearning.Inheritence;
+package JavaLearning.Inheritance;
 
 public class Human {
     public Human() {

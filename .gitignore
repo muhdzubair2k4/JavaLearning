@@ -1,29 +1,30 @@
-### IntelliJ IDEA ###
+# Compiled Java output
 out/
-!**/src/main/**/out/
-!**/src/test/**/out/
-
-### Eclipse ###
-.apt_generated
-.classpath
-.factorypath
-.project
-.settings
-.springBeans
-.sts4-cache
 bin/
-!**/src/main/**/bin/
-!**/src/test/**/bin/
+*.class
 
-### NetBeans ###
-/nbproject/private/
-/nbbuild/
-/dist/
-/nbdist/
-/.nb-gradle/
+# IntelliJ IDEA
+.idea/
+*.iml
 
-### VS Code ###
+# Eclipse
+.classpath
+.project
+.settings/
+
+# NetBeans
+nbproject/private/
+nbbuild/
+dist/
+
+# VS Code
 .vscode/
 
-### Mac OS ###
+# Archives and local files
+*.zip
+*.log
+
+# OS and editor files
 .DS_Store
+Thumbs.db
+*.swp

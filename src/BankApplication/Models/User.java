@@ -1,55 +1,56 @@
 package BankApplication.Models;
 
-import BankApplication.Exeptions.InvalidAgeException;
-import BankApplication.Exeptions.WeekPasswordException;
+import BankApplication.Exceptions.InvalidAgeException;
+import BankApplication.Exceptions.WeakPasswordException;
 
 public class User {
-    private String name;
-    private String password;
-    private int age;
-    private BankAccount Account;
 
-    public User(String name, String password, int age) {
-        this.name = name;
+    private final String name;
+    private final String password;
+    private final int age;
+    private final BankAccount account;
+
+    public User(String name, String password, int age)
+            throws InvalidAgeException, WeakPasswordException {
+
+        if (name == null || name.isBlank()) {
+            throw new IllegalArgumentException("Name cannot be empty.");
+        }
+
+        if (age < 18) {
+            throw new InvalidAgeException("Age must be at least 18.");
+        }
+
+        if (!isStrongPassword(password)) {
+            throw new WeakPasswordException(
+                    "Password must be at least 7 characters and contain a digit or symbol.");
+        }
+
+        this.name = name.trim();
         this.password = password;
         this.age = age;
+        this.account = new BankAccount();
     }
 
-    public void User(String name, String password, int age, BankAccount account) throws InvalidAgeException, WeekPasswordException {
-        if (age < 18) {
-            throw new InvalidAgeException ("Your Age is Invalid");
-        }
-        if (password.length() <  6) {
-            throw new WeekPasswordException("Your Password is Weak");
-        }
-        else {
-            this.name = name;
-            this.password = password;
-            this.age = age;
-            Account = account;
-        }
+    public static boolean isStrongPassword(String password) {
+        return password != null
+                && password.length() >= 7
+                && password.matches(".*[0-9!@#$%^&*()].*");
     }
 
-    public boolean isStrongPassword(String password) {
-        if (password.length() > 6 && password.matches(".*[0-9!@#$%^&*()].*")) {
-            return true;
-        }
-        return false;
+    public String getName() {
+        return name;
     }
 
-
-
-
-    public String getName() {return name;}
-    public int getAge() {return age;}
-
+    public int getAge() {
+        return age;
+    }
 
     public BankAccount getAccount() {
-        return Account;
+        return account;
     }
 
-
     public boolean checkPassword(String inputPassword) {
-        return this.password.equals(inputPassword);
+        return password.equals(inputPassword);
     }
 }
